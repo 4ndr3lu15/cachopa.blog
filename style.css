@@ -1,0 +1,145 @@
+/* cachopa.blog on Shell's Math Paper, dark: Slate Chalk.
+   The paper is drawn by paper.js, the same sheet as the desktop.
+   Writing on the squares; places as a dock of line icons. */
+
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Commissioner"; src: url("fonts/Commissioner.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --display: "Newsreader", "Iowan Old Style", Palatino, serif;
+  --text: "Commissioner", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --second: #c5c2b8;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); color-scheme: dark; height: 100%; }
+body {
+  margin: 0; height: 100svh; overflow: hidden;
+  color: var(--ink);
+  font: 400 18px/1.65 var(--text);
+  background: var(--paper);
+}
+.paper {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; display: block;
+}
+
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--ink); }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
+
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+main a {
+  text-decoration: none; color: var(--accent);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .35s cubic-bezier(.2, .8, .2, 1), color .2s;
+}
+main a:hover, main a:focus-visible { background-size: 100% 1.5px; }
+
+main {
+  position: relative; z-index: 1;
+  height: calc(100svh - 76px);
+  overflow: auto;
+  -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(#000 0, #000 calc(100% - 40px), transparent);
+}
+.sheet {
+  width: min(42rem, 100%); margin: 0 auto;
+  padding: 72px 28px 40px;
+}
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 2.9rem); margin: .1em 0 .5em; }
+h2 { font-size: 1.45rem; margin: 2em 0 .5em; }
+h3 { font-size: 1.15rem; margin: 1.6em 0 .4em; }
+p, ul, ol { margin: 0 0 1.1em; }
+p { text-wrap: pretty; }
+li { margin: .2em 0; }
+strong { font-weight: 600; }
+img { display: block; max-width: 100%; height: auto; }
+
+blockquote {
+  margin: 1.8em 0; padding: 0 0 0 1.15em;
+  border-inline-start: 1.5px solid var(--accent);
+  font: 500 1.2rem/1.45 var(--display); color: var(--second);
+}
+blockquote p:last-child, li p:last-child { margin-bottom: 0; }
+code { font: .86em var(--mono); color: var(--second); }
+pre {
+  overflow-x: auto; margin: 1.6em 0; padding: 0 0 0 1.15em;
+  border-inline-start: 1.5px solid var(--hair);
+  font: 13.5px/1.6 var(--mono); color: var(--second);
+}
+pre code { font: inherit; }
+hr { border: 0; text-align: center; margin: 2.8em 0; }
+hr::after { content: "· · ·"; color: var(--dim); letter-spacing: .7em; }
+table { width: 100%; border-collapse: collapse; font-size: .92em; margin: 1.5em 0; }
+th, td { text-align: left; padding: .45em .6em; border-bottom: 1px solid var(--hair); }
+
+/* home: the posts, one a line */
+.post-list { margin: 0; }
+.post-list h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.post-list ul { list-style: none; margin: 0; padding: 0; }
+.post-list li {
+  display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 4px 22px;
+  padding: 20px 0 22px;
+}
+.post-list li + li { border-top: 1px solid color-mix(in srgb, var(--hair) 70%, transparent); }
+.post-list time { font: 400 12px/1.8 var(--mono); letter-spacing: .04em; color: var(--dim); padding-top: 7px; }
+.post-list .post-item { display: grid; gap: 6px; min-width: 0; }
+.post-list .post-item a {
+  font: 500 clamp(1.4rem, 3vw, 1.75rem)/1.15 var(--display);
+  letter-spacing: -.025em; color: var(--ink); width: fit-content;
+}
+.post-list .post-item a:hover, .post-list .post-item a:focus-visible { color: var(--accent); }
+.post-list .summary { color: var(--dim); font-size: 15.5px; line-height: 1.5; }
+.lang {
+  font: 400 10px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim); margin-inline-start: 8px;
+}
+
+.post-meta { margin: 0 0 10px; font: 400 12px var(--mono); letter-spacing: .12em; color: var(--accent); }
+body.posts .sheet > p, body.posts .sheet > ul, body.posts .sheet > ol { font-size: 1.08rem; line-height: 1.75; }
+
+/* the dock: floating line icons, names above the hand */
+.dock {
+  position: fixed; z-index: 2;
+  left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 26px;
+}
+.dock-item {
+  position: relative;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  color: var(--ink); text-decoration: none;
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), color .18s;
+}
+.dock-item svg { width: 26px; height: 26px; display: block; }
+.dock-item span {
+  position: absolute; left: 50%; bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(4px);
+  font: 400 11px/1 var(--text); letter-spacing: .02em; color: var(--ink);
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+.dock-item:hover, .dock-item:focus-visible { color: var(--accent); transform: translateY(-4px); }
+.dock-item:hover span, .dock-item:focus-visible span { opacity: 1; transform: translateX(-50%) translateY(0); }
+.dock-item[aria-current] { color: var(--accent); }
+.dock-item:focus-visible { outline-offset: 6px; }
+.dock-back { display: none; }
+body.posts .dock-home, body.page-404 .dock-home { display: none; }
+body.posts .dock-back, body.page-404 .dock-back { display: grid; }
+body.page-index .dock-home { color: var(--accent); }
+
+@media (max-width: 640px) {
+  main { height: calc(100svh - 68px); }
+  .sheet { padding: 48px 22px 32px; }
+  .post-list li { grid-template-columns: 1fr; gap: 4px; padding: 16px 0 18px; }
+  .post-list time { padding-top: 0; }
+  .dock { bottom: 16px; gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main a, .dock-item, .dock-item span { transition: none; }
+  .dock-item:hover, .dock-item:focus-visible { transform: none; }
+}
